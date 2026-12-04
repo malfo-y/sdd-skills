@@ -70,7 +70,7 @@ global spec은 저장소 전체의 판단 기준을 고정하는 얇은 문서�
 - **있음(마커 없음)** → 마커 블록을 파일 **맨 위에 prepend**한다.
 - **마커 블록 있음** → **그 마커 블록만 교체**한다. 다시 실행해도 블록이 겹쳐 쌓이지 않는다.
 
-`CLAUDE.md`: 없으면 아래 한 줄 포인터를 SDD-HARNESS 마커 블록으로 감싸 만든다. 있으면 그 마커 포인터 블록을 맨 위에 prepend하고, 마커 블록이 이미 있으면 그 블록만 교체한다. 포인터 본문은 `> 이 repo의 작업 하네스는 \`AGENTS.md\` 단일 소스다. 작업 전 \`AGENTS.md\`를 먼저 읽는다.`이며 `spec-create`와 같다.
+`CLAUDE.md`: 없으면 `@AGENTS.md` import 한 줄을 SDD-HARNESS 마커 블록으로 감싸 만든다. 파일은 있고 마커 블록이 없으면 마커 블록을 맨 위에 prepend하고, 마커 블록이 이미 있으면 그 블록만 교체한다. 예전 안내 문구 블록도 이 교체로 import가 된다. 블록 본문은 `spec-create`와 같다.
 
 **보존/흡수 규칙** (`AGENTS.md`·`CLAUDE.md` 공통): 마커 밖 원문은 보존한다. 유일한 제거 예외는 **과거 SDD 부트스트랩 생성물로 식별되고 내용이 하네스에 전부 흡수된 중복 블록**이다. `## SDD란`이라는 제목이나 테스트/커밋 규칙의 중복만으로는 지우지 않는다. 출처·경계가 불명확하거나 사용자 고유 수정이 섞였으면 원문을 보존하고 남은 중복을 보고한다. 사용자 내용 삭제가 이미 승인된 범위에 없으면 승인을 받는다. legacy `## SDD란` 블록은 새로 만들지 않는다.
 
@@ -99,7 +99,7 @@ hook event·matcher·settings merge·runtime definition·trust 계약은 이 pac
 
 - 링크와 파일 경로가 유효한가. `Strategic Code Map`의 경로가 현재 코드와 맞는가.
 - 판단 근거가 사라지지 않았는가. 본문이 다시 두꺼워지지 않았는가.
-- `AGENTS.md`의 하네스 마커 블록(§0~§5), `CLAUDE.md`의 포인터 마커 블록, `.gitignore`의 `SDD-WORKSPACE` 블록이 있는가.
+- `AGENTS.md`의 하네스 마커 블록(§0~§5), `CLAUDE.md`의 `@AGENTS.md` import 마커 블록, `.gitignore`의 `SDD-WORKSPACE` 블록이 있는가.
 - `_sdd/env.md`가 `references/worker-model-defaults.md`의 확인·보고 조건을 채우는가.
 - 훅은 `references/hook-installation.md`의 `Verification and Report`대로 runtime별 등록·검증·acceptance 상태를 구분했는가.
 

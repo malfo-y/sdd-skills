@@ -61,8 +61,6 @@ Negative example:
 - `references/hook-installation.md`
 - `references/hooks/worklog-gate.sh`
 - `references/hooks/worklog-context.sh`
-- `references/hooks/harness-context.sh`
-- `references/hooks/agent-watchdog.sh`
 - `examples/simple-project-spec.md`
 - `examples/complex-project-spec.md`
 - `examples/additional-specs.md`
@@ -150,10 +148,10 @@ global spec core는 항상 유지한다.
 
 ### Step 3: Bootstrap Workspace Guidance
 
-사용자가 제외하지 않은 한 `_sdd/env.md`는 기본 생성/보강 대상으로 선택해 3f를 적용한다. 나머지 파일은 사용자 요청과 기존 작업 안내의 누락을 근거로 선택하며, 기존 안내로 충분하면 생략한다. 선택한 파일에만 3a–3f를 적용하되, `AGENTS.md` 하네스 생성/병합을 선택하면 `CLAUDE.md` 포인터·`.gitignore`와 양 runtime 훅 자산도 함께 적용한다.
+사용자가 제외하지 않은 한 `_sdd/env.md`는 기본 생성/보강 대상으로 선택해 3f를 적용한다. 나머지 파일은 사용자 요청과 기존 작업 안내의 누락을 근거로 선택하며, 기존 안내로 충분하면 생략한다. 선택한 파일에만 3a–3f를 적용하되, `AGENTS.md` 하네스 생성/병합을 선택하면 `CLAUDE.md` import·`.gitignore`와 양 runtime 훅 자산도 함께 적용한다.
 
 - `AGENTS.md` — SDD 작업 하네스 본체
-- `CLAUDE.md` — `→ AGENTS.md 참조` 포인터
+- `CLAUDE.md` — `@AGENTS.md` import
 - `_sdd/env.md` — 비밀값 금지 경고와 기본 모델 템플릿·사용자 안내 (3f)
 - `.gitignore` — process artifact 디렉토리 ignore (3d)
 - `.claude/hooks/`·`.claude/settings.json`·`.codex/hooks.json` — 하네스 규약을 Claude Code/Codex 실행 층으로 옮기는 훅 자산 (3e)
@@ -175,13 +173,13 @@ global spec core는 항상 유지한다.
 
 legacy `## SDD란` 참조 블록은 생성하지 않는다. 그 정보(SDD 개념·워크플로우 안내) 역할은 하네스 §3 워크플로우 + §4 판단 기준이 흡수한다.
 
-#### 3b. CLAUDE.md 포인터 생성
+#### 3b. CLAUDE.md import 생성
 
-`CLAUDE.md`는 `→ AGENTS.md 참조` 한 줄 포인터로 생성하고 `SDD-HARNESS:START`~`SDD-HARNESS:END` 마커로 감싼다.
+`CLAUDE.md`는 `@AGENTS.md` import 한 줄로 생성하고 `SDD-HARNESS:START`~`SDD-HARNESS:END` 마커로 감싼다. Claude Code는 `CLAUDE.md`가 있으면 `AGENTS.md`를 스스로 읽지 않는다. 읽으라는 안내 한 줄은 따를지가 모델 재량이지만, import는 startup·compact·clear 때마다 `AGENTS.md` 내용을 직접 넣는다.
 
 ```markdown
 <!-- SDD-HARNESS:START -->
-> 이 repo의 작업 하네스는 `AGENTS.md` 단일 소스다. 작업 전 `AGENTS.md`를 먼저 읽는다.
+@AGENTS.md
 <!-- SDD-HARNESS:END -->
 ```
 
@@ -294,9 +292,9 @@ spec 작성 직전에 선택한 runtime-local asset만 **Read**한다. 선택한
 - `_sdd/spec/<domain>/...`
 - lowercase canonical `_sdd/spec/decision_log.md`
 - `AGENTS.md` — `references/agents-harness-template.md` 기반 §0~§5 하네스(SDD-HARNESS 마커 블록)
-- `CLAUDE.md` — `→ AGENTS.md 참조` 포인터(SDD-HARNESS 마커 블록)
+- `CLAUDE.md` — `@AGENTS.md` import(SDD-HARNESS 마커 블록)
 - `.gitignore` — `SDD-WORKSPACE` 마커 블록(process artifact ignore)
-- `.claude/hooks/worklog-gate.sh`·`.claude/hooks/worklog-context.sh`·`.claude/hooks/harness-context.sh`·`.claude/hooks/agent-watchdog.sh` — local hook installation contract의 script 산출물
+- `.claude/hooks/worklog-gate.sh`·`.claude/hooks/worklog-context.sh` — local hook installation contract의 script 산출물
 - `.claude/settings.json` — 같은 contract의 Claude Code 등록 산출물
 - `.codex/hooks.json` — 같은 contract의 Codex 등록 산출물
 

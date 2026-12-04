@@ -59,4 +59,5 @@
 - 조건: zsh 셸(Claude Code의 Bash 도구가 zsh로 실행될 때).
   - 따옴표 없는 `====`·`${x#](}` 같은 인자는 확장·패턴 오류를 낸다. 구분선 `echo ====`도 해당하며, `;`로 이은 명령 전체가 실패해 뒤 출력이 사라진다. 따옴표로 감싸거나 bash 스크립트로 실행한다.
   - 따옴표 없는 glob 인자(예: `--include=*.md`)는 매치가 없으면 "no matches found"로 명령 전체가 실패한다. 따옴표로 감싼다.
+- `CLAUDE.md`·`AGENTS.md` 로드를 시험하는 픽스처는 세션 scratchpad 밖(예: `mktemp -d "$TMPDIR/…"`)에 둔다. Claude Code는 scratchpad 안의 `CLAUDE.md`·`AGENTS.md`를 로드하지 않는다(`--debug` 로그에 `not loading`). `claude -p --resume`은 호출마다 새 프로세스라 디스크에서 다시 읽으므로, 같은 세션 안의 compact·clear 동작은 tmux 대화형 세션으로 본다.
 - grep으로 한 줄 안의 같은 문장만 판정할 때 `.*`는 뒤 문장까지 걸린다. `[^.]*`를 쓰고, 이때 패턴 끝의 `.`(예: `_sdd/env.md`)도 막히므로 그 앞(`_sdd/env`)까지만 쓴다.

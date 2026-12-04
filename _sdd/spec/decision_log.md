@@ -3710,3 +3710,12 @@ sdd-autopilot의 review-fix 루프가 선택적으로 동작하여, 리뷰만 �
 - **2026-08-10 결정과의 관계**: 그 결정의 "goal-level reviewer 미도입"은 루프에 붙는 별도 리뷰 역할을 가리킨다. 이번 검토는 setup 때 스킬이 자기 산출물을 한 번 다시 읽는 것이고, 새 역할·agent·파일을 만들지 않는다.
 - **버린 대안**: 독립 리뷰 agent — 2026-11-17 결정(메인 세션 직접 실행)과 어긋난다.
 - **검증 경계**: 정적 검사와, 리뷰 항목을 기존 하네스 1개에 적용해 본 확인뿐이다. 설치본에서 `goal-init`을 실제로 호출한 확인은 없다.
+
+## 2026-12-04 - 하네스 복원을 `@AGENTS.md` import로 옮기고 훅 2종을 은퇴시킨다 (v6.2.0)
+
+- **결정**: `CLAUDE.md` 하네스 블록을 "`AGENTS.md`를 먼저 읽는다" 안내 한 줄에서 `@AGENTS.md` import로 바꾼다. 같은 일을 하던 `harness-context.sh`(SessionStart `clear|compact` 재주입)와, 발동처가 사라진 `agent-watchdog.sh`(PostToolUse subagent nudge)를 bundle에서 뺀다. 훅 설치는 은퇴한 두 훅의 등록과 스크립트를 지워 이미 설치된 repo도 재실행으로 정리한다.
+- **근거**: Claude Code는 `CLAUDE.md`가 있으면 `AGENTS.md`를 스스로 읽지 않는다(code.claude.com/docs/en/memory.md). 2026-07-29 결정이 지적한 "안내는 모델 재량"은 startup에도 해당했는데, 훅은 `clear|compact`만 덮었다. 2026-12-04 실측(Claude Code 2.1.336, 픽스처 `AGENTS.md` sentinel, `Read` 등 금지): 안내 한 줄만 있으면 sentinel을 모름, import는 startup에서 앎. tmux 대화형 세션에서 세션 도중 sentinel을 바꾸고 `/compact`·`/clear`하자 새 값을 답했다(디스크 재독). 마커 주석 안의 import도 로드된다. Codex 0.173.0은 `AGENTS.md`를 기본 지시로 읽고 `/compact` 뒤에는 시작 시점 내용을, `/clear` 뒤에는 새 내용을 유지했다. watchdog은 2026-11-17 메인 세션 직접 실행 전환 뒤 SDD 체인에서 발동하지 않는다. 남은 subagent는 `pr-review`의 읽기 전용 리뷰 2개와 `discussion`의 선택 위임뿐인데, 훅은 모든 세션의 모든 tool call마다 실행된다.
+- **2026-07-29 결정과의 관계**: "지시가 아니라 내용 주입"이라는 판단은 유지한다. 주입 수단만 훅에서 import로 바뀐다.
+- **버린 대안**: watchdog을 메인 세션까지 확장 — 요청 범위 밖이고 효과 근거가 없다. `harness-context.sh` 유지 — import와 중복이고 Codex에서는 기본 로드와 겹친다.
+- **검증 경계**: 은퇴 정리 규칙은 이 repo의 두 설정 파일에 jq로 적용해 확인했다. consumer repo에서 `spec-upgrade`를 실제로 돌려 본 확인, mixed group·malformed 설정 경우의 정리 확인은 없다. Codex `/hooks` trust는 정의가 바뀌었으므로 다시 검토가 필요하다.
+- **포인터**: [계획 파일](../drafts/_processed_2026-12-04_feature_draft_retire_harness_hooks.md).
