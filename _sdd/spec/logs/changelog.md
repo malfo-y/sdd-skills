@@ -2,6 +2,11 @@
 
 > 이 파일은 `_sdd/spec/main.md`의 **본문이 바뀐 버전만** 기록한다 — 본문 무변경 sync(헤더 날짜만 갱신)는 entry를 남기지 않으므로 버전 번호에 결번이 생길 수 있다.
 
+#### v6.2.0 (2026-12-04)
+
+- **하네스 복원을 `@AGENTS.md` import로**: `CLAUDE.md` 하네스 블록이 안내 한 줄에서 `@AGENTS.md` import가 됐다. `harness-context.sh`·`agent-watchdog.sh`를 bundle에서 빼고, 훅 설치가 은퇴 훅의 등록과 스크립트를 지운다. 훅 bundle은 `worklog-gate.sh`·`worklog-context.sh` 2개다. main §2 하네스 설치 불릿·§3 harness 산문·비교표, components·usage-guide, 양 runtime `spec-create`·`spec-upgrade`의 SKILL.md·`hook-installation.md`, `docs/SDD_CONCEPT.md` ko·en을 바꿨다.
+- **증거·한계**: 근거는 [decision_log 2026-12-04](../decision_log.md). 대화형 세션 실측으로 import가 startup·compact·clear에서 로드됨을 확인했다. consumer repo에서 은퇴 정리를 실제로 돌려 본 확인은 없다.
+
 #### v6.1.0 (2026-11-21)
 
 - **`goal-init`에 하네스 리뷰 추가**: 4파일을 쓴 뒤 Handoff 전에 메인 루프가 생성한 파일을 다시 읽어 한 번 검토한다. 보는 것은 레시피가 기대는 외부 사실, `DONE WHEN`과 레시피의 대응, 위임 범위와 루프에 필요한 행동의 대응, 파일 상태다. 찾은 것은 고치고 Handoff에 적는다. 양 runtime `goal-init/SKILL.md`·예제, `sdd-autopilot` AC1, main §2의 SDD preset 재사용 목록, components·usage-guide, `docs/AUTOPILOT_GUIDE.md`(ko·en)를 맞췄다.

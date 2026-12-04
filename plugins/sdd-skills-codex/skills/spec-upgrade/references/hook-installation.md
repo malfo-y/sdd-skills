@@ -8,7 +8,7 @@ Read and apply this whole reference when the skill creates or merges the `AGENTS
 
 Inputs:
 
-- the four canonical scripts in the calling skill's local `references/hooks/`
+- the two canonical scripts in the calling skill's local `references/hooks/`
 - the consumer repo's `.claude/settings.json`, if present
 - the consumer repo's `.codex/hooks.json`, if present
 - the consumer repo root used by Codex commands
@@ -18,36 +18,32 @@ Inputs:
 | Script | Purpose |
 |---|---|
 | `worklog-gate.sh` | Enforce the harness §5 work-log gate for Bash commands. |
-| `agent-watchdog.sh` | Send a fail-open advisory nudge when a subagent runs beyond its threshold. |
 | `worklog-context.sh` | Inject today's work-log state for every session-start source. |
-| `harness-context.sh` | Re-inject the full `AGENTS.md` after context loss. `startup` follows the `CLAUDE.md` pointer; `resume` and `fork` restore context, so only `clear` and `compact` belong here. |
 
-`worklog-gate.sh` rejects the session's first `git commit` when today's work log has no uncommitted change. `agent-watchdog.sh` measures from a subagent's first tool call, nudges after five minutes, preserves the original tool result, adds the nudge as additional context beside it, and fails open when it cannot decide.
+`worklog-gate.sh` rejects the session's first `git commit` when today's work log has no uncommitted change.
 
 ## Verbatim Script Copy
 
-Read these four local assets and write them under the same names in the consumer repo's `.claude/hooks/`:
+Read these two local assets and write them under the same names in the consumer repo's `.claude/hooks/`:
 
 - `references/hooks/worklog-gate.sh`
 - `references/hooks/worklog-context.sh`
-- `references/hooks/harness-context.sh`
-- `references/hooks/agent-watchdog.sh`
 
-Copy every script verbatim. Do not add, delete, reorder, summarize, or substitute lines or slots. The harness fixes `_sdd/work_log/<yyyy-mm-dd>.md`, and the harness asset itself fixes the `AGENTS.md` injection target. Do not reconstruct scripts from memory or from this prose. Overwrite an existing installed script with the current local canonical asset.
+Copy every script verbatim. Do not add, delete, reorder, summarize, or substitute lines or slots. The harness fixes `_sdd/work_log/<yyyy-mm-dd>.md`. Do not reconstruct scripts from memory or from this prose. Overwrite an existing installed script with the current local canonical asset.
 
 Use the shared `.claude/hooks/` installation for both runtimes. Do not create a second `.codex/hooks/` script copy and do not add a `chmod` step; every registered command invokes `bash <path>` directly.
 
 ## Idempotent Settings Merge
 
-Treat `.claude/settings.json` and `.codex/hooks.json` as independent key-level idempotent merge units. Regardless of the calling runtime, attempt both files. The four scripts are independent registrations.
+Treat `.claude/settings.json` and `.codex/hooks.json` as independent key-level idempotent merge units. Regardless of the calling runtime, attempt both files. The two scripts are independent registrations.
 
 ### Absent file
 
-Create the file with only the four SDD hook groups from the matching complete runtime definition below.
+Create the file with only the two SDD hook groups from the matching complete runtime definition below.
 
 ### Existing file
 
-Add the required groups to `hooks.PreToolUse`, `hooks.PostToolUse`, and `hooks.SessionStart`. If an existing `command` contains `.claude/hooks/<script>.sh`, replace the **whole outer group object** containing that handler with the matching canonical group. Replacing only the inner `{type, command}` cannot repair a stale event or matcher.
+Add the required groups to `hooks.PreToolUse` and `hooks.SessionStart`. If an existing `command` contains `.claude/hooks/<script>.sh` for one of the two scripts, replace the **whole outer group object** containing that handler with the matching canonical group. Replacing only the inner `{type, command}` cannot repair a stale event or matcher.
 
 Preserve unrelated top-level keys, events, groups, and user hook handlers. Re-running the merge must not accumulate duplicate SDD handlers.
 
@@ -60,7 +56,15 @@ Preserve unrelated top-level keys, events, groups, and user hook handlers. Re-ru
 
 ### Malformed JSON
 
-If one settings file cannot be parsed, preserve its bytes and skip registration for that runtime. Continue copying all four scripts and continue the merge for the other runtime. Record the skipped runtime and partial failure in the final report. Finish the other safe installation work, then return the partial result; do not retry the skipped registration until the input is corrected. A partial result is not a complete installation.
+If one settings file cannot be parsed, preserve its bytes and skip registration for that runtime. Continue copying both scripts and continue the merge for the other runtime. Record the skipped runtime and partial failure in the final report. Finish the other safe installation work, then return the partial result; do not retry the skipped registration until the input is corrected. A partial result is not a complete installation.
+
+## Retired Hooks
+
+Earlier versions installed `harness-context.sh` (SessionStart `clear|compact`) and `agent-watchdog.sh` (PostToolUse). The bundle no longer ships them: the `@AGENTS.md` import in `CLAUDE.md` restores the harness after startup, compact, and clear, and the SDD chain no longer runs subagents. Remove them from a consumer repo as part of every installation:
+
+1. In each parsed settings file, remove every handler whose `command` contains `.claude/hooks/harness-context.sh` or `.claude/hooks/agent-watchdog.sh`. Keep other handlers in their original group. Remove a group left with no handler and an event left with no group.
+2. Delete `.claude/hooks/harness-context.sh` and `.claude/hooks/agent-watchdog.sh` only when neither settings file still registers them. If a malformed file was skipped and may still register one, keep that script so the registered command keeps working.
+3. Report each removed registration and script, and any script kept for a skipped file.
 
 ## Runtime Definitions
 
@@ -77,23 +81,10 @@ If one settings file cannot be parsed, preserve its bytes and skip registration 
         ]
       }
     ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/agent-watchdog.sh" }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "hooks": [
           { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/worklog-context.sh" }
-        ]
-      },
-      {
-        "matcher": "clear|compact",
-        "hooks": [
-          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/harness-context.sh" }
         ]
       }
     ]
@@ -116,23 +107,10 @@ Codex hook commands run from the session working directory, so resolve the share
         ]
       }
     ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          { "type": "command", "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/agent-watchdog.sh\"" }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "hooks": [
           { "type": "command", "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/worklog-context.sh\"" }
-        ]
-      },
-      {
-        "matcher": "clear|compact",
-        "hooks": [
-          { "type": "command", "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/harness-context.sh\"" }
         ]
       }
     ]
@@ -148,7 +126,8 @@ Codex hooks require version 0.124.0+ and a trusted project `.codex/` layer. A no
 
 ### Verify
 
-- Installed scripts are byte-identical to the four local assets.
+- Installed scripts are byte-identical to the two local assets.
+- No handler in either settings file references a script listed in `Retired Hooks`, unless that file was skipped as malformed.
 - For each registered runtime, SDD hook groups exactly match its complete `Runtime Definition`, and a second merge produces no diff or duplicate SDD handler.
 - For a skipped runtime, verify the original file remains byte-identical and report the parse failure instead of requiring registration checks.
 - Existing unrelated keys and handlers remain, and mixed non-SDD handlers retain their original event/matcher.
@@ -158,6 +137,7 @@ Codex hooks require version 0.124.0+ and a trusted project `.codex/` layer. A no
 
 - Common:
   - script placement
+  - retired hook registrations and scripts removed, or kept because a settings file was skipped
   - each runtime's registration status: `created | replaced | already current | skipped`
   - installation verification results, parse failures, and any partial result
   - each runtime's acceptance evidence or remaining requirement; for Codex use `pending user trust` when the trust boundary is not satisfied
@@ -165,9 +145,6 @@ Codex hooks require version 0.124.0+ and a trusted project `.codex/` layer. A no
 - Claude Code notices:
   - `.claude/settings.json` is committed project configuration
   - the gate applies to the session's first `git commit`, and `SDD_SKIP_WORKLOG=1` bypasses it
-  - compact/clear re-injects the full `AGENTS.md`
-  - SessionStart matcher support was observed in Claude Code 2.1.220; unsupported versions do not fire and do not report an error
-  - a `[harness]` line after compact/clear confirms execution
 - Codex notices:
   - version 0.124.0+ and project trust are required
   - `/hooks` review is required before a non-managed exact definition runs and again after its definition changes
