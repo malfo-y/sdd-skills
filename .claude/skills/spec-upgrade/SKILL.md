@@ -75,11 +75,10 @@ global spec은 저장소 전체의 판단 기준을 고정하는 얇은 문서�
 
 **보존/흡수 규칙** (`AGENTS.md`·`CLAUDE.md` 공통): 마커 밖 원문은 보존한다. 유일한 제거 예외는 **과거 SDD 부트스트랩 생성물로 식별되고 내용이 하네스에 전부 흡수된 중복 블록**이다. `## SDD란`이라는 제목이나 테스트/커밋 규칙의 중복만으로는 지우지 않는다. 출처·경계가 불명확하거나 사용자 고유 수정이 섞였으면 원문을 보존하고 남은 중복을 보고한다. 사용자 내용 삭제가 이미 승인된 범위에 없으면 승인을 받는다. legacy `## SDD란` 블록은 새로 만들지 않는다.
 
-`.gitignore`: 커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`drafts/`·`work_log/`다. 나머지 process artifact 디렉터리는 커밋하지 않으므로 아래 `SDD-WORKSPACE` 마커 블록을 멱등 병합한다. 파일이 없으면 만들고, 마커가 없으면 파일 끝에 덧붙이고, 마커 블록이 있으면 그 블록만 교체한다. 마커 밖 사용자 규칙은 건드리지 않는다.
+`.gitignore`: 커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`discussion/`·`drafts/`·`work_log/`다. 나머지 process artifact 디렉터리는 커밋하지 않으므로 아래 `SDD-WORKSPACE` 마커 블록을 멱등 병합한다. 파일이 없으면 만들고, 마커가 없으면 파일 끝에 덧붙이고, 마커 블록이 있으면 그 블록만 교체한다. 마커 밖 사용자 규칙은 건드리지 않는다.
 
 ```gitignore
 # SDD-WORKSPACE:START — process artifact는 로컬 전용(커밋 제외)
-_sdd/discussion/
 _sdd/implementation/
 _sdd/pipeline/
 _sdd/pr/

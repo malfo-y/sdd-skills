@@ -19,7 +19,7 @@
 - Execute → Verify 필수. 이 저장소는 전통적 테스트/빌드 프레임워크가 없다(마크다운·SKILL 자산 repo) — 유효한 검증 수단은 슬래시 커맨드 실제 호출·`git diff --check`·diff·grep·review이며, review-only로 닫지 않고 fix 또는 잔여 이슈 보고로 마무리한다.
 - 브랜치: 기능 추가/변경 시작 시 main에서 `feat/`·`fix/`·`refactor/`·`docs/`·`chore/` 브랜치 생성 후 작업
 - 커밋/PR: Conventional Commits(`/git` 스킬) · 코드가 global spec과 어긋나면 코드보다 spec을 먼저 갱신
-- ⚠️ `_sdd/env.md`는 커밋되는 파일이다 — 비밀값(API 키·토큰·비밀번호)을 적지 말 것(환경변수/secret manager로 관리). 작업 산출물 중 `_sdd/{discussion,implementation,pipeline,pr}/`는 `.gitignore`로 로컬 전용이고, 커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`drafts/`·`work_log/`다(`drafts/`·`work_log/`는 구현 로그 자산).
+- ⚠️ `_sdd/env.md`는 커밋되는 파일이다 — 비밀값(API 키·토큰·비밀번호)을 적지 말 것(환경변수/secret manager로 관리). 작업 산출물 중 `_sdd/{implementation,pipeline,pr}/`는 `.gitignore`로 로컬 전용이고, 커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`discussion/`·`drafts/`·`work_log/`다(`drafts/`·`work_log/`는 구현 로그 자산).
 
 ## 3. SDD 워크플로우
 

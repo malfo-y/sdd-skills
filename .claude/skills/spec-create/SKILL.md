@@ -165,11 +165,10 @@ legacy `## SDD란` 참조 블록은 생성하지 않는다. 그 정보(SDD 개�
 
 #### 3d. .gitignore 보강
 
-커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`drafts/`·`work_log/`다(`drafts/`(feature draft)·`work_log/`는 구현 로그 자산). 나머지 process artifact 디렉토리는 커밋하지 않으므로, 소비 repo의 `.gitignore`에 `SDD-WORKSPACE` 마커 블록을 멱등 병합한다.
+커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`discussion/`·`drafts/`·`work_log/`다(`drafts/`(feature draft)·`work_log/`는 구현 로그 자산). 나머지 process artifact 디렉토리는 커밋하지 않으므로, 소비 repo의 `.gitignore`에 `SDD-WORKSPACE` 마커 블록을 멱등 병합한다.
 
 ```gitignore
 # SDD-WORKSPACE:START — process artifact는 로컬 전용(커밋 제외)
-_sdd/discussion/
 _sdd/implementation/
 _sdd/pipeline/
 _sdd/pr/
