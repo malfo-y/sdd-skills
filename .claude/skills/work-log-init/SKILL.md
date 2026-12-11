@@ -43,9 +43,7 @@ work log는 선택 사항이다. `spec-create`와 `spec-upgrade`는 이것을 �
 ## 해제
 
 - `AGENTS.md`에서 `SDD-WORKLOG` 블록을 지운다. 예전 하네스 블록 안에 `## 5. 작업 기록 (work log)` 절이 남아 있으면 그것도 지운다. 그 밖의 원문은 보존한다.
-- `.claude/settings.json`과 `.codex/hooks.json` 각각에서, `command`가 `.claude/hooks/worklog-gate.sh` 또는 `.claude/hooks/worklog-context.sh`를 포함하는 handler만 지운다. 같은 group의 다른 handler는 원래 event와 matcher에 그대로 둔다. handler가 없어진 group과 group이 없어진 event는 지운다. 다른 키와 사용자 handler는 건드리지 않는다.
-- 설정 파일이 JSON으로 읽히지 않으면 그 파일은 바이트를 보존한 채 건너뛰고 보고한다. 다른 runtime의 해제는 계속한다.
-- `.claude/hooks/worklog-gate.sh`와 `.claude/hooks/worklog-context.sh`는 어느 설정 파일도 등록하고 있지 않을 때만 지운다. 건너뛴 파일이 아직 등록하고 있을 수 있으면 스크립트를 남긴다.
+- `references/hook-installation.md`를 **Read**하고 그 `Hook Removal` 절을 `worklog-gate.sh`와 `worklog-context.sh`에 적용한다. 절차를 기억이나 이 본문으로 재구성하지 않는다.
 - `_sdd/work_log/`의 기록은 지우지 않는다.
 
 ## 호출 범위
@@ -59,7 +57,7 @@ work log는 선택 사항이다. `spec-create`와 `spec-upgrade`는 이것을 �
 
 - `AGENTS.md` 결과: 블록을 새로 넣었는지, 교체했는지, 이미 최신이었는지, 지웠는지. 예전 하네스의 §5를 옮기거나 지웠으면 그 사실.
 - 설치·갱신이면 `references/hook-installation.md`의 `Report` 계약 전부. Codex는 사용자가 `/hooks`에서 project hook을 검토하고 신뢰해야 훅이 실행된다는 것을 남은 조치로 적는다.
-- 해제면 runtime별로 지운 등록, 지우거나 남긴 스크립트, 건너뛴 설정 파일.
+- 해제면 `Hook Removal`의 보고 항목 전부.
 - `CLAUDE.md`에 `@AGENTS.md` import가 없으면 그 사실.
 
 ## Final Check

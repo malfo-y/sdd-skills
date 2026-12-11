@@ -178,7 +178,7 @@ temporary spec의 목적은 이번 변경이 무엇을 바꾸고, 어디를 건�
 | 데이터 모델 / API / 환경 상세 | README 또는 참조 docs | 지원 정보 |
 | Strategic Code Map | `main.md` appendix | agentic coding의 시작 좌표. exhaustive inventory가 아니라 entrypoint / hotspot / validation surface 중심 |
 | code inventory | code 또는 generated tooling | 전수 목록은 drift 비용이 커서 global spec의 지속 본문이 아님 |
-| 결정 이력 / 근거 서사 / 실측 수치 | 커밋·PR, 하네스의 work log | spec은 현재 유효한 결정과 한 줄 이유만 가진다. 별도 decision 기록 파일을 두지 않는다 |
+| 결정 이력 / 근거 서사 / 실측 수치 | 커밋·PR (work log를 켠 저장소에서는 work log도) | spec은 현재 유효한 결정과 한 줄 이유만 가진다. 별도 decision 기록 파일을 두지 않는다 |
 
 ## 8. AC / Final Check 매핑 규칙
 

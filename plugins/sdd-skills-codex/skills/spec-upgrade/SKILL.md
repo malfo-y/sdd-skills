@@ -92,7 +92,7 @@ work log: 선택 사항이며 이 스킬은 설치하지 않는다. 설치와 �
 
 - `AGENTS.md`의 `SDD-WORKLOG` 마커 블록, 설정 파일의 work log 훅 등록, `.claude/hooks/`의 스크립트는 건드리지 않는다.
 - 교체하기 전의 `SDD-HARNESS` 블록 안에 `## 5. 작업 기록 (work log)` 절이 있으면 예전 하네스다. 그 절을 글자 그대로 `<!-- SDD-WORKLOG:START -->`와 `<!-- SDD-WORKLOG:END -->` 줄로 감싸 새 `SDD-HARNESS` 블록 바로 뒤에 둔다. `SDD-WORKLOG` 블록이 이미 있으면 옮기지 않는다.
-- work log가 설치돼 있으면 `work-log-init`으로 최신 규약과 훅으로 갱신할 수 있다는 것을 보고한다. 설치돼 있지 않으면 그 스킬이 있다는 것만 한 줄로 알린다.
+- work log가 설치돼 있으면 `work-log-init`으로 최신 규약과 훅으로 갱신할 수 있다는 것을 보고한다. 예전 하네스에서 절을 옮겼다면 그 절은 예전 문구 그대로이므로 `work-log-init` 실행을 권한다. 설치돼 있지 않으면 그 스킬이 있다는 것만 한 줄로 알린다.
 
 ### 4. 확인과 보고
 

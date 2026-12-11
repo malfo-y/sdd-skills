@@ -13,15 +13,6 @@ Inputs:
 - the consumer repo's `.codex/hooks.json`, if present
 - the consumer repo root used by Codex commands
 
-## Hook Asset Matrix
-
-| Script | Purpose |
-|---|---|
-| `worklog-gate.sh` | Enforce the harness §5 work-log gate for Bash commands. |
-| `worklog-context.sh` | Inject today's work-log state for every session-start source. |
-
-`worklog-gate.sh` rejects the session's first `git commit` when today's work log has no uncommitted change.
-
 ## Verbatim Script Copy
 
 Read these two local assets and write them under the same names in the consumer repo's `.claude/hooks/`:
@@ -58,13 +49,18 @@ Preserve unrelated top-level keys, events, groups, and user hook handlers. Re-ru
 
 If one settings file cannot be parsed, preserve its bytes and skip registration for that runtime. Continue copying both scripts and continue the merge for the other runtime. Record the skipped runtime and partial failure in the final report. Finish the other safe installation work, then return the partial result; do not retry the skipped registration until the input is corrected. A partial result is not a complete installation.
 
+## Hook Removal
+
+Apply this to a given list of scripts under `.claude/hooks/`:
+
+1. In each parsed settings file, remove every handler whose `command` contains `.claude/hooks/<script>` for a listed script. Keep other handlers in their original group, under the original event and matcher. Remove a group left with no handler and an event left with no group. Preserve every other key and user handler.
+2. If a settings file cannot be parsed, preserve its bytes, skip it, and continue with the other runtime.
+3. Delete a listed script only when neither settings file still registers it. If a malformed file was skipped and may still register it, keep that script so the registered command keeps working.
+4. Report each removed registration and script, any skipped settings file, and any script kept for a skipped file.
+
 ## Retired Hooks
 
-Earlier versions installed `harness-context.sh` (SessionStart `clear|compact`) and `agent-watchdog.sh` (PostToolUse). The bundle no longer ships them: the `@AGENTS.md` import in `CLAUDE.md` restores the harness after startup, compact, and clear, and the SDD chain no longer runs subagents. Remove them from a consumer repo as part of every installation:
-
-1. In each parsed settings file, remove every handler whose `command` contains `.claude/hooks/harness-context.sh` or `.claude/hooks/agent-watchdog.sh`. Keep other handlers in their original group. Remove a group left with no handler and an event left with no group.
-2. Delete `.claude/hooks/harness-context.sh` and `.claude/hooks/agent-watchdog.sh` only when neither settings file still registers them. If a malformed file was skipped and may still register one, keep that script so the registered command keeps working.
-3. Report each removed registration and script, and any script kept for a skipped file.
+Earlier versions installed `harness-context.sh` (SessionStart `clear|compact`) and `agent-watchdog.sh` (PostToolUse). The bundle no longer ships them: the `@AGENTS.md` import in `CLAUDE.md` restores the harness after startup, compact, and clear, and the SDD chain no longer runs subagents. As part of every installation, apply `Hook Removal` to `harness-context.sh` and `agent-watchdog.sh`.
 
 ## Runtime Definitions
 

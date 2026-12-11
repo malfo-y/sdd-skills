@@ -69,7 +69,7 @@ Negative example:
 
 ## Structure Decision
 
-global spec은 `_sdd/spec/main.md` 한 파일이다. `_sdd/spec/`에 보조 spec 파일, 결정 기록, 변경 기록을 만들지 않는다. 결정의 이력과 근거 서사는 커밋·PR이 맡는다.
+global spec은 `_sdd/spec/main.md` 한 파일이다. 결정의 이력과 근거 서사는 커밋·PR이 맡는다.
 
 global spec core는 항상 유지한다.
 
@@ -159,6 +159,7 @@ legacy `## SDD란` 참조 블록은 생성하지 않는다. 그 정보(SDD 개�
 - 파일 부재 → SDD-HARNESS 마커 블록만으로 새 파일 생성.
 - 파일 존재 + 마커 블록 없음 → 마커 블록을 **파일 맨 위에 prepend**한다.
 - 파일 존재 + 마커 블록 있음 → **그 마커 블록만 교체**한다(멱등, 재실행 시 중복 누적 없음).
+- 설치된 work log는 보존한다. `AGENTS.md`에서 교체하기 전의 `SDD-HARNESS` 블록 안에 `## 5. 작업 기록 (work log)` 절이 있으면 예전 하네스다. 그 절을 글자 그대로 `<!-- SDD-WORKLOG:START -->`와 `<!-- SDD-WORKLOG:END -->` 줄로 감싸 새 `SDD-HARNESS` 블록 바로 뒤에 두고, `work-log-init`으로 최신 규약과 훅으로 갱신하라고 보고한다. `SDD-WORKLOG` 블록이 이미 있으면 옮기지 않는다. `SDD-WORKLOG` 블록, 설정 파일의 등록, `.claude/hooks/`의 스크립트는 건드리지 않는다.
 
 두 경로 모두 마커 밖 원문을 보존한다. 유일한 제거 예외는 **과거 SDD 부트스트랩 생성물로 식별되고 내용이 하네스에 전부 흡수된 중복 블록**이다. `## SDD란`이라는 제목이나 테스트/커밋 규칙의 중복만으로는 제거하지 않는다. 출처·경계가 불명확하거나 사용자 고유 수정이 섞였으면 원문을 보존하고 잔여 중복을 보고한다. 사용자 내용 삭제가 기존 승인 범위에 없으면 승인을 받는다.
 

@@ -178,7 +178,7 @@ The single definition point of verification is **the end conditions (ACs) in the
 | data model / API / environment detail | README or reference docs | support information |
 | Strategic Code Map | `main.md` appendix | starting coordinates for agentic coding, centered on entrypoints, hotspots, and validation surfaces rather than exhaustive inventory |
 | code inventory | code or generated tooling | full inventories drift too easily to live in persistent global spec body |
-| decision history / rationale narrative / measurements | commits, PRs, the harness work log | the spec holds only currently valid decisions with a one-line reason. No separate decision record file |
+| decision history / rationale narrative / measurements | commits and PRs (plus the work log in repos that turned it on) | the spec holds only currently valid decisions with a one-line reason. No separate decision record file |
 
 ## 8. AC / Final Check mapping rules
 
