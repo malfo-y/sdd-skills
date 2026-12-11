@@ -23,6 +23,7 @@
         "./.claude/skills/ralph-loop-init",
         "./.claude/skills/spec-create",
         "./.claude/skills/spec-upgrade",
+        "./.claude/skills/work-log-init",
         "./.claude/skills/sdd-autopilot",
         "./.claude/skills/sdd-orchestrator",
         "./.claude/skills/investigate",

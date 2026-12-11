@@ -33,6 +33,7 @@ LEGACY_SKILL_NAMES = (
     "spec-summary",
     "spec-sync",
     "spec-upgrade",
+    "work-log-init",
     "write-phased",
 )
 

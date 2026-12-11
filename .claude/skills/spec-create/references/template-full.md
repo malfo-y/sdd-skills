@@ -64,8 +64,7 @@
 
 ### Strategic Code Map
 <!-- agentic coding을 위한 compact navigation hint.
-     전체 파일 목록이 아니라 먼저 볼 entrypoint / hotspot / validation surface만 적는다.
-     길어지면 `components.md` 또는 `code-map.md`로 분리한다. -->
+     전체 파일 목록이 아니라 먼저 볼 entrypoint / hotspot / validation surface만 적는다. -->
 - optional compact navigation hint only
 
 | Change Path / Area | Start Here | Contract / Hotspot | Validation Surface | Why |

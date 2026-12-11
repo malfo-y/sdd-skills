@@ -26,14 +26,14 @@
 ## 3. 핵심 설계와 주요 결정
 
 - central orchestration과 domain logic를 분리한다.
-- decision drift를 막기 위해 repo-wide rules는 명시하되, feature detail은 supporting surface로 분리한다.
+- decision drift를 막기 위해 repo-wide rules는 명시하되, feature detail은 temporary spec과 guide로 분리한다.
 - code-obvious inventory는 문서 기본 본문에 복제하지 않는다.
 
 ## Optional Supporting Notes
 
 ### Strategic Code Map
 
-이 repo는 ingestion domain보다 workflow/change-path 중심으로 읽는다. map이 커지면 `_sdd/spec/components.md`로 분리한다.
+이 repo는 ingestion domain보다 workflow/change-path 중심으로 읽는다.
 
 | Change Path / Area | Start Here | Contract / Hotspot | Validation Surface | Why |
 |--------------------|------------|--------------------|--------------------|-----|

@@ -6,13 +6,13 @@
 
 | Layer | 역할 | 담는 것 |
 |------|------|---------|
-| Harness (AGENTS.md + 훅 자산) | repo 작업 규약(how) / 작업 진입 | 작업 원칙, 읽는 순서, 검증 표준, 워크플로우 단계 순서, 판단 기준 포인터, 그리고 그 규약을 강제하는 실행 자산 |
+| Harness (AGENTS.md, 선택 시 work log 훅) | repo 작업 규약(how) / 작업 진입 | 작업 원칙, 읽는 순서, 검증 표준, 워크플로우 단계 순서, 판단 기준 포인터. `work-log-init`으로 work log를 켜면 작업 기록 규약과 그것을 강제하는 훅이 더해진다 |
 | Global spec | repo-wide 판단 기준 | 개념, 경계, 핵심 결정 |
 | Temporary spec | 변경 실행 청사진 | delta, scope, task별 contract/AC, target files |
 | Code/Test | 실제 동작과 세부 truth | 구현, 실행 흐름, 세부 contract |
 | Guide/README/Refs | 보조 설명 | 사용 예시, 환경 상세, 참조 정보 |
 
-하네스는 별도 레이어이며 global spec 본문을 키우지 않는다. 이해(what/why)는 global spec, 작업 규약(how)은 하네스가 담는다. 하네스는 **문서 규약만이 아니다** — 규약 중 모델 재량으로 흘릴 수 있는 것은 실행 자산이 맡는다. 실행 자산은 규약을 **강제**한다(work log 커밋 게이트). 하네스 내용 자체는 `CLAUDE.md`의 `@AGENTS.md` import로 들어간다. 읽으라는 안내와 달리 import는 모델 재량 없이 startup·compact·clear 때마다 내용을 넣는다(Codex는 `AGENTS.md`를 기본 지시로 읽는다). 산문으로만 적힌 규약은 지켜지지 않고 컨텍스트에서 사라진 규약은 존재하지 않는 것과 같다는 관찰이, 이 레이어에 실행 자산과 import를 둔 이유다. 하네스는 스킬 카탈로그·라우팅 표를 담지 않고(설치된 SDD 스킬을 가리킨다), repo-specific 행동 트리거도 담지 않는다(이는 global spec Guardrails가 단일 소스다).
+하네스는 별도 레이어이며 global spec 본문을 키우지 않는다. 이해(what/why)는 global spec, 작업 규약(how)은 하네스가 담는다. 기본 하네스는 문서 규약이다. work log는 선택 사항이며, 켜면 규약과 함께 그것을 **강제**하는 실행 자산(work log 커밋 게이트)이 설치된다. 하네스 내용 자체는 `CLAUDE.md`의 `@AGENTS.md` import로 들어간다. 읽으라는 안내와 달리 import는 모델 재량 없이 startup·compact·clear 때마다 내용을 넣는다(Codex는 `AGENTS.md`를 기본 지시로 읽는다). 산문으로만 적힌 규약은 지켜지지 않고 컨텍스트에서 사라진 규약은 존재하지 않는 것과 같다는 관찰이, 이 레이어에 import를 두고 work log에 실행 자산을 묶은 이유다. 하네스는 스킬 카탈로그·라우팅 표를 담지 않고(설치된 SDD 스킬을 가리킨다), repo-specific 행동 트리거도 담지 않는다(이는 global spec Guardrails가 단일 소스다).
 
 ## 2. Global Spec의 역할
 
