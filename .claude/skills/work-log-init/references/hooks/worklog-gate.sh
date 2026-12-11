@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # SDD 하네스 자산 — work log 커밋 게이트 (Claude Code/Codex PreToolUse 훅).
 #
-# 정본 = `.claude/skills/spec-create/references/hooks/`.
-# 나머지 4곳(`.codex/spec-create`, `.claude/spec-upgrade`, `.codex/spec-upgrade`의
-# `references/hooks/` + `.claude/hooks/`)은 미러다. 수정 시 5곳을 바이트 동일로 동기화한다.
+# 정본 = `.claude/skills/work-log-init/references/hooks/`.
+# 나머지 2곳(Codex `work-log-init`의 `references/hooks/` + `.claude/hooks/`)은 미러다.
+# 수정 시 3곳을 바이트 동일로 동기화한다.
 #
 # AGENTS.md §5("작업 단위 종료 시 예외 없이 work log 기록")를 하네스 차원에서 강제한다.
 # 통과 조건 (하나라도 만족하면 allow):

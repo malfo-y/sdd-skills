@@ -62,7 +62,7 @@ global spec은 모든 단계의 출발점이지만, 모든 detail의 저장소�
 ## 6. 두 lifecycle 스킬의 역할 차이
 
 - `spec-create`: 얇은 global spec을 처음 만든다. 산출물은 `_sdd/spec/main.md` 한 파일이다.
-- `spec-upgrade`: 기존 스펙을 점검하고 current model에 맞게 고친다. 점검만 요청받으면 spec과 하네스를 수정하지 않고 finding을 evidence와 함께 보고한다. global spec의 feature-level 오염은 기본적으로 `Quality`이며, 잘못된 repo-wide truth처럼 판단을 오도할 때만 `Critical`이다. 고칠 때는 구형 포맷을 current model로 옮기고 구조를 재정리하되 rationale, citation, code excerpt header를 보존하고, migration history나 실행 로그성 설명은 spec에 쓰지 않는다. `main.md` 밖의 예전 spec 파일은 현재 유효한 판단만 `main.md`로 옮기고, 삭제는 사용자 승인을 받는다. 고친 뒤에는 하네스(`AGENTS.md`·훅)를 갱신한다.
+- `spec-upgrade`: 기존 스펙을 점검하고 current model에 맞게 고친다. 점검만 요청받으면 spec과 하네스를 수정하지 않고 finding을 evidence와 함께 보고한다. global spec의 feature-level 오염은 기본적으로 `Quality`이며, 잘못된 repo-wide truth처럼 판단을 오도할 때만 `Critical`이다. 고칠 때는 구형 포맷을 current model로 옮기고 구조를 재정리하되 rationale, citation, code excerpt header를 보존하고, migration history나 실행 로그성 설명은 spec에 쓰지 않는다. `main.md` 밖의 예전 spec 파일은 현재 유효한 판단만 `main.md`로 옮기고, 삭제는 사용자 승인을 받는다. 고친 뒤에는 하네스(`AGENTS.md`)를 갱신한다. 설치돼 있던 work log는 보존한다.
 
 ## 7. Review와 Update의 역할
 

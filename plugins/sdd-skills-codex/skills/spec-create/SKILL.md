@@ -20,9 +20,8 @@ description: This skill should be used when the user asks to "create a spec", "w
 - [ ] 코드베이스가 있으면 primary navigation axis를 하나 선택했고, 유용할 때만 compact `Strategic Code Map`을 `main.md` appendix로 배치했다.
 - [ ] 코드베이스가 있으면 스펙이 실제 코드 구조와 naming을 반영한다.
 - [ ] Step 3에서 선택한 부트스트랩 산출물만 해당 계약에 따라 생성/보강했고, 미선택 항목은 비대상으로 구분했다.
-- [ ] `_sdd/env.md`를 생성/보강했으면 Step 3f의 기본 모델 표·기존 값 보존·사용자 안내를 확인했다.
+- [ ] `_sdd/env.md`를 생성/보강했으면 Step 3e의 기본 모델 표·기존 값 보존·사용자 안내를 확인했다.
 - [ ] `AGENTS.md`·`CLAUDE.md` 생성/보강 시 Step 3c의 마커 병합·legacy 보존/흡수 규칙을 적용했다.
-- [ ] 하네스를 생성/병합했으면 Step 3e의 local hook installation contract를 적용했다.
 
 ## SDD Lens
 
@@ -56,9 +55,6 @@ Negative example:
 
 - `references/agents-harness-template.md`
 - `references/worker-model-defaults.md`
-- `references/hook-installation.md`
-- `references/hooks/worklog-gate.sh`
-- `references/hooks/worklog-context.sh`
 - `examples/simple-project-spec.md`
 - `examples/complex-project-spec.md`
 
@@ -73,7 +69,7 @@ Negative example:
 
 ## Structure Decision
 
-global spec은 `_sdd/spec/main.md` 한 파일이다. `_sdd/spec/`에 보조 spec 파일, 결정 기록, 변경 기록을 만들지 않는다. 결정의 이력과 근거 서사는 커밋·PR과 하네스의 work log가 맡는다.
+global spec은 `_sdd/spec/main.md` 한 파일이다. `_sdd/spec/`에 보조 spec 파일, 결정 기록, 변경 기록을 만들지 않는다. 결정의 이력과 근거 서사는 커밋·PR이 맡는다.
 
 global spec core는 항상 유지한다.
 
@@ -120,13 +116,14 @@ global spec core는 항상 유지한다.
 
 ### Step 3: Bootstrap Workspace Guidance
 
-사용자가 제외하지 않은 한 `_sdd/env.md`는 기본 생성/보강 대상으로 선택해 3f를 적용한다. 나머지 파일은 사용자 요청과 기존 작업 안내의 누락을 근거로 선택하며, 기존 안내로 충분하면 생략한다. 선택한 파일에만 3a–3f를 적용하되, `AGENTS.md` 하네스 생성/병합을 선택하면 `CLAUDE.md` import·`.gitignore`와 양 runtime 훅 자산도 함께 적용한다.
+사용자가 제외하지 않은 한 `_sdd/env.md`는 기본 생성/보강 대상으로 선택해 3e를 적용한다. 나머지 파일은 사용자 요청과 기존 작업 안내의 누락을 근거로 선택하며, 기존 안내로 충분하면 생략한다. 선택한 파일에만 3a–3e를 적용하되, `AGENTS.md` 하네스 생성/병합을 선택하면 `CLAUDE.md` import·`.gitignore`도 함께 적용한다.
+
+work log(작업 기록 규약과 그 커밋 게이트)는 여기서 설치하지 않는다. 선택 사항이며 `work-log-init` 스킬이 설치한다. 하네스를 설치했으면 보고 끝에 그 스킬이 있다는 것을 한 줄로 알린다.
 
 - `AGENTS.md` — SDD 작업 하네스 본체
 - `CLAUDE.md` — `@AGENTS.md` import
-- `_sdd/env.md` — 비밀값 금지 경고와 기본 모델 템플릿·사용자 안내 (3f)
+- `_sdd/env.md` — 비밀값 금지 경고와 기본 모델 템플릿·사용자 안내 (3e)
 - `.gitignore` — process artifact 디렉토리 ignore (3d)
-- `.claude/hooks/`·`.claude/settings.json`·`.codex/hooks.json` — 하네스 규약을 Claude Code/Codex 실행 층으로 옮기는 훅 자산 (3e)
 
 #### 3a. AGENTS.md 하네스 생성
 
@@ -183,19 +180,9 @@ _sdd/pr/
 - 마커 블록 존재 → **그 블록만 교체**한다(멱등). 마커 밖 사용자 규칙은 건드리지 않는다.
 - 사용자가 이미 같은 경로를 ignore하고 있어도 마커 블록은 그대로 둔다(중복 ignore는 무해).
 
-#### 3e. 훅 자산 설치
+#### 3e. env.md 기본 모델 템플릿
 
-훅 설치는 `AGENTS.md` 하네스 생성/병합과 동일 조건이다. 하네스를 설치하면 Claude Code와 Codex 등록을 함께 설치하며 별도 opt-in으로 다루지 않는다.
-
-1. 호출 중인 skill package의 `references/hook-installation.md`를 **Read**한다.
-2. 그 reference의 `Trigger and Inputs`부터 `Verification and Report`까지 전부 적용한다.
-3. reference의 검증 checklist로 재실행 멱등성을 확인하고 runtime별 결과를 그 report 필드로 알린다.
-
-hook event·matcher·settings merge·runtime definition·trust 계약을 기억이나 이 본문으로 재구성하지 않는다.
-
-#### 3f. env.md 기본 모델 템플릿
-
-호출 중인 skill package의 `references/worker-model-defaults.md`를 **Read**하고 적용·확인·보고 규칙을 따른다. 이 env.md 보강만으로 하네스·훅 설치를 선택하지 않는다.
+호출 중인 skill package의 `references/worker-model-defaults.md`를 **Read**하고 적용·확인·보고 규칙을 따른다. 이 env.md 보강만으로 하네스 설치를 선택하지 않는다.
 
 ### Step 4: Write the Spec
 
@@ -238,30 +225,25 @@ spec 작성 직전에 선택한 runtime-local asset만 **Read**한다. 선택한
 - global 본문이 code-obvious detail이나 feature inventory로 오염되지 않았는가
 - `Strategic Code Map`이 있다면 compact navigation hint이며 exhaustive inventory로 변질되지 않았는가
 - 코드베이스와 naming/경로가 크게 어긋나지 않는가
-- `AGENTS.md`가 하네스 §0~§5 슬롯을 채워 생성/병합되었고, `CLAUDE.md`가 포인터인가
+- `AGENTS.md`가 하네스 §0~§4 슬롯을 채워 생성/병합되었고, `CLAUDE.md`가 포인터인가
 - `AGENTS.md`·`CLAUDE.md`의 legacy 처리와 잔여 보고가 Step 3c의 보존/흡수 규칙을 따르는가
 - 마커 블록이 재실행 시 중복 누적 없이 블록만 교체되는가(멱등)
 - `.gitignore`가 `SDD-WORKSPACE` 마커 블록으로 process artifact를 ignore하는가
 - `_sdd/env.md`를 보강했다면 local `references/worker-model-defaults.md`의 확인·보고 조건을 충족하는가
-- 하네스를 설치했다면 local `references/hook-installation.md`의 `Verification and Report`에 따라 runtime별 등록·검증·acceptance 상태를 구분했는가
 
 ## Output Contract
 
 기본 산출물:
 
 - `_sdd/spec/main.md`
-- `_sdd/env.md` — 사용자가 제외하지 않았다면 Step 3f에 따라 생성/보강
+- `_sdd/env.md` — 사용자가 제외하지 않았다면 Step 3e에 따라 생성/보강
 
 조건부 산출물:
 
-- `AGENTS.md` — `references/agents-harness-template.md` 기반 §0~§5 하네스(SDD-HARNESS 마커 블록)
+- `AGENTS.md` — `references/agents-harness-template.md` 기반 §0~§4 하네스(SDD-HARNESS 마커 블록)
 - `CLAUDE.md` — `@AGENTS.md` import(SDD-HARNESS 마커 블록)
 - `.gitignore` — `SDD-WORKSPACE` 마커 블록(process artifact ignore)
-- `.claude/hooks/worklog-gate.sh`·`.claude/hooks/worklog-context.sh` — local hook installation contract의 script 산출물
-- `.claude/settings.json` — 같은 contract의 Claude Code 등록 산출물
-- `.codex/hooks.json` — 같은 contract의 Codex 등록 산출물
 
-하네스를 설치했다면 local `references/hook-installation.md`의 `Report` 계약대로 알린다.
 env.md를 보강했다면 local `references/worker-model-defaults.md`의 `확인·보고` 규칙대로 설정표 위치와 나중에 채울 수 있는 항목을 알린다.
 
 ## Error Handling
@@ -275,4 +257,4 @@ env.md를 보강했다면 local `references/worker-model-defaults.md`의 `확인
 
 ## Final Check
 
-선택한 경로의 Acceptance Criteria를 검증하고, 현재 입력과 권한으로 보완할 수 있는 누락은 해당 단계에서 수정한다. hook의 skipped/partial 또는 trust 대기는 local `references/hook-installation.md`의 종료·보고 규칙을 따른다. 그 밖에 외부 입력이 필요한 잔여 항목도 원문을 보존하고 제한 결과로 종료하며, 완전 완료로 보고하지 않는다.
+선택한 경로의 Acceptance Criteria를 검증하고, 현재 입력과 권한으로 보완할 수 있는 누락은 해당 단계에서 수정한다. 외부 입력이 필요한 잔여 항목은 원문을 보존하고 제한 결과로 종료하며, 완전 완료로 보고하지 않는다.

@@ -60,7 +60,7 @@ codex plugin marketplace list
 codex plugin list
 ```
 
-이 플러그인은 skills-only다. 설치만으로 lifecycle 훅이 활성화되지 않으며, 훅은 `spec-create`가 하네스를 설치할 때와 `spec-upgrade`의 정리·형식 이행 또는 하네스 갱신 호출에서 대상 저장소에 project-local로 설치한다(`spec-upgrade`의 점검만 하는 호출은 설치하지 않는다). 설치 후에는 Codex를 재시작하거나 새 task를 열어 스킬을 로드한다. 하네스 설치 후 Codex의 `/hooks`에서 project hook을 검토·신뢰해야 훅 활성화 검증을 마칠 수 있다.
+이 플러그인은 skills-only다. 설치만으로 lifecycle 훅이 활성화되지 않는다. `spec-create`와 `spec-upgrade`도 훅을 설치하지 않는다. work log(작업 기록 규약과 커밋 게이트 훅)는 선택 사항이고, `work-log-init`을 호출할 때만 대상 저장소에 project-local로 설치된다. 설치 후에는 Codex를 재시작하거나 새 task를 열어 스킬을 로드한다. `work-log-init`으로 훅을 설치했다면 Codex의 `/hooks`에서 project hook을 검토·신뢰해야 훅 활성화 검증을 마칠 수 있다.
 
 <details>
 <summary>기존 설치 정리 — 번들·수동 설치에서 플러그인으로 전환</summary>
@@ -162,7 +162,7 @@ Codex에서는 model과 effort를 분리해서 쓴다. `gpt-5.6-sol-high` 같은
 
 ## Skills
 
-공통 스킬 10개를 목적별로 묶었다. 세부 실행 계약은 각 번들의 `SKILL.md`가 소유한다.
+공통 스킬 11개를 목적별로 묶었다. 세부 실행 계약은 각 번들의 `SKILL.md`가 소유한다.
 
 | 목적 | 스킬 |
 |------|------|
@@ -170,6 +170,7 @@ Codex에서는 model과 effort를 분리해서 쓴다. `gpt-5.6-sol-high` 같은
 | 계획·구현·리뷰·spec 반영 | `sdd-orchestrator` |
 | PR 리뷰·진단 | `pr-review`, `investigate` |
 | 스펙 생성·점검·정리 | `spec-create`, `spec-upgrade` |
+| work log 설치·해제 (선택) | `work-log-init` |
 | 기능 가이드 | `guide-create` |
 | 반복 작업 준비 | `goal-init`, `sdd-autopilot`, `ralph-loop-init` |
 

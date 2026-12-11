@@ -20,7 +20,7 @@
 
 - 테스트: `<test command>` · 린트/타입체크: `<lint command>` (repo 변수, 없으면 줄 삭제)
 - 10초 이상 걸리는 테스트는 분리해 두고(fixture·suite 분할 등 수단 자유), 기본 실행에서 제외해 꼭 필요한 경우에만 돌리도록 설계한다.
-- Execute → Verify 필수 (문서/스킬 변경은 diff·grep·review가 유효한 검증). 작업을 닫기 전 그 단위를 `_sdd/work_log`에 기록한다(§5).
+- Execute → Verify 필수 (문서/스킬 변경은 diff·grep·review가 유효한 검증).
 - 브랜치: 기능 추가/변경 시작 시 `<브랜치 규칙, 예: main에서 feature/fix/exp/... 브랜치>` 생성 후 작업
 - 커밋/PR: `<커밋·PR 규칙>` · 코드가 global spec과 어긋나면 코드보다 spec을 먼저 갱신
 - ⚠️ `_sdd/env.md`는 커밋되는 파일이다 — 비밀값(API 키·토큰·비밀번호)을 적지 말 것(환경변수/secret manager로 관리). 작업 산출물 중 `_sdd/{discussion,implementation,pipeline,pr}/`는 `.gitignore`로 로컬 전용이고, 커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`drafts/`·`work_log/`다(`drafts/`·`work_log/`는 구현 로그 자산).
@@ -43,12 +43,4 @@ SDD 파이프라인을 사용하지 않는 경우에도 섹션 2의 작업 규�
 - scope / 경계 → `_sdd/spec/main.md` §`<scope 섹션>`
 - 핵심 결정의 '왜' → `_sdd/spec/main.md` §`<decisions 섹션>`
 - ⚠️ repo-specific 주의·불변 규칙(이 모듈 read-only 등)은 **여기 말고 spec Guardrails가 단일 소스**다. 이 파일에 적지 말 것 — 두 곳에 적히면 한쪽만 갱신돼 어긋난 규칙이 남는다.
-
-## 5. 작업 기록 (work log)
-
-- 각 작업 단위 종료 시 예외 없이 `_sdd/work_log/<yyyy-mm-dd>.md`에 항목을 append 한다(그날 파일이 없으면 생성). 작업 단위 = SDD 단계(논의·계획·구현·리뷰) 종료, 또는 그 밖의 독립 커밋. *작성*은 항상, 과거 로그 *읽기*만 on-demand(포렌식, §1 읽기 대상 아님).
-- 항목: `## <순번/HH:MM> <제목> (<실행 모델명>)` 아래 `무엇/왜` · `결과` · `포인터`(관련 커밋·문서 링크) · `요약`(따로 남은 게 없을 때만 인라인).
-- 모델명은 모든 항목 제목에 병기하고, 리뷰를 다른 모델로 돌렸으면 그 수치 옆에도 적는다(예: `pr-review (opus-5): H2 M2`) — 모델별 finding 밀도 비교용.
-- 포인터로 충분하면 `요약` 생략(중복 금지). 수동 작업도 포함.
-- 이 규약은 커밋 게이트(`.claude/hooks/worklog-gate.sh`, PreToolUse 훅)로 강제된다 — 오늘 로그에 미커밋 변경이 없으면 **세션의 첫 `git commit`이 거부**된다(이후 분할 커밋은 통과). 로그가 불필요한 커밋은 `SDD_SKIP_WORKLOG=1 git commit ...` 로 우회한다.
 <!-- SDD-HARNESS:END -->

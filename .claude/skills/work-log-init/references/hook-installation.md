@@ -1,10 +1,10 @@
 # Hook Installation Contract
 
-> Authoring canonical: `.claude/skills/spec-create/references/hook-installation.md`. The copies under the other `spec-create`/`spec-upgrade` packages are exact distribution mirrors so each skill remains self-contained.
+> Authoring canonical: `.claude/skills/work-log-init/references/hook-installation.md`. The copy under the Codex `work-log-init` package is an exact distribution mirror.
 
 ## Trigger and Inputs
 
-Read and apply this whole reference when the skill creates or merges the `AGENTS.md` SDD-HARNESS block. Hook installation has the same trigger as the harness: install both Claude Code and Codex registrations together; it is not a separate opt-in.
+Read and apply this whole reference when `work-log-init` installs or refreshes the work log. Hook installation goes together with the `AGENTS.md` SDD-WORKLOG block: install both Claude Code and Codex registrations in the same run.
 
 Inputs:
 

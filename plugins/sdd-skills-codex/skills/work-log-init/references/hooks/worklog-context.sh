@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # SDD 하네스 자산 — work log 세션 컨텍스트 주입 (Claude Code/Codex SessionStart 훅).
 #
-# 정본 = `.claude/skills/spec-create/references/hooks/`.
-# 나머지 4곳(`.codex/spec-create`, `.claude/spec-upgrade`, `.codex/spec-upgrade`의
-# `references/hooks/` + `.claude/hooks/`)은 미러다. 수정 시 5곳을 바이트 동일로 동기화한다.
+# 정본 = `.claude/skills/work-log-init/references/hooks/`.
+# 나머지 2곳(Codex `work-log-init`의 `references/hooks/` + `.claude/hooks/`)은 미러다.
+# 수정 시 3곳을 바이트 동일로 동기화한다.
 #
 # 차단하지 않는다. Claude Code와 Codex가 함께 해석하는 SessionStart JSON envelope의
 # additionalContext로 stdout을 전달한다. JSON 인코더가 없으면 invalid JSON을 내지 않고 fail-open한다.

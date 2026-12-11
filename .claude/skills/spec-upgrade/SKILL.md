@@ -1,6 +1,6 @@
 ---
 name: spec-upgrade
-description: "Use this skill to review an existing SDD spec and bring it up to the current spec model: audit spec quality and code-to-spec drift (review only, no edits), rewrite an overlong spec, migrate an old-format spec (including folding legacy extra spec files back into main.md), and refresh the AGENTS.md harness and hooks. Triggered by \"spec-upgrade\", \"upgrade spec\", \"migrate spec format\", \"modernize spec structure\", \"spec-review\", \"review spec\", \"spec drift check\", \"verify spec accuracy\", \"audit spec quality\", \"spec-rewrite\", \"rewrite spec\", \"refactor spec\", \"simplify spec\", \"clean up spec\", \"스펙 업그레이드\", \"스펙 변환\", \"스펙 마이그레이션\", \"스펙 리뷰\", \"스펙 검토\", \"스펙 드리프트 점검\", \"스펙 정리\", \"하네스 갱신\". Not for reflecting a code change in the spec (that is sdd-orchestrator's spec-sync) and not for writing the first spec (that is spec-create)."
+description: "Use this skill to review an existing SDD spec and bring it up to the current spec model: audit spec quality and code-to-spec drift (review only, no edits), rewrite an overlong spec, migrate an old-format spec (including folding legacy extra spec files back into main.md), and refresh the AGENTS.md harness. Triggered by \"spec-upgrade\", \"upgrade spec\", \"migrate spec format\", \"modernize spec structure\", \"spec-review\", \"review spec\", \"spec drift check\", \"verify spec accuracy\", \"audit spec quality\", \"spec-rewrite\", \"rewrite spec\", \"refactor spec\", \"simplify spec\", \"clean up spec\", \"스펙 업그레이드\", \"스펙 변환\", \"스펙 마이그레이션\", \"스펙 리뷰\", \"스펙 검토\", \"스펙 드리프트 점검\", \"스펙 정리\", \"하네스 갱신\". Not for reflecting a code change in the spec (that is sdd-orchestrator's spec-sync) and not for writing the first spec (that is spec-create)."
 ---
 
 # spec-upgrade
@@ -14,7 +14,7 @@ description: "Use this skill to review an existing SDD spec and bring it up to t
 - [ ] AC1: 요청 범위를 `호출 범위`로 정했고, 점검만 하는 호출이면 spec과 하네스를 고치지 않았다.
 - [ ] AC2: spec을 `판단 기준`의 4개 기준(`Thinness`, `Decision-bearing truth`, `Anti-duplication`, `Navigation + surface fit`)으로 읽었고, 발견마다 근거(`file:line`)가 있다. 근거가 약한 발견은 `UNTESTED`로 적었다.
 - [ ] AC3: 고쳤다면 판단 근거가 되는 내용을 잃지 않았고, 없는 내용을 지어내지 않았고, 지우거나 줄인 것과 그 이유를 보고했다.
-- [ ] AC4: 점검만 하는 호출이 아니면 `하네스 갱신`을 수행하고 runtime별 결과를 보고했다.
+- [ ] AC4: 점검만 하는 호출이 아니면 `하네스 갱신`을 수행하고 결과를 보고했다. 설치돼 있던 work log는 그대로다.
 
 ## 판단 기준
 
@@ -53,7 +53,7 @@ global spec은 저장소 전체의 판단 기준을 고정하는 얇은 문서�
 - `main.md`를 제자리에서 고치고, 기존 spec의 언어를 따른다. 구현 코드는 고치지 않는다.
 - 판단 근거(`Why`, `Source`, 인라인 citation, 코드 발췌의 출처 줄)는 남긴다. 지우거나 줄이는 내용은 이유와 함께 보고한다.
 - 없는 내용을 지어내지 않는다. 비어 있는 중심 절은 코드·README·git history에 근거가 있을 때만 채우고, 근거가 없으면 비어 있다고 보고한다.
-- 이력, 형식 이행 메모, 정리한 이유는 spec에 쓰지 않는다. 보고에 담고, 커밋·PR과 하네스의 work log가 맡는다.
+- 이력, 형식 이행 메모, 정리한 이유는 spec에 쓰지 않는다. 보고에 담고, 커밋·PR이 맡는다.
 - 예전 spec 파일에서는 저장소 수준의 판단을 바꾸는 현재 유효한 내용만 `main.md`의 맞는 절로 옮긴다. 이력, 기능별 상세, 사용법, 전체 목록은 옮기지 않는다. `main.md`에서 그 파일들을 가리키는 링크와 문구는 지운다.
 - 예전 spec 파일을 지우는 일은 무엇을 옮겼고 무엇을 버리는지 채팅에 적은 뒤 사용자 승인을 받아 한다. git이 추적하지 않는 파일은 복구할 수 없다는 점을 함께 알린다. 무인 실행이면 지우지 않고 삭제 후보로 보고한다.
 
@@ -63,7 +63,7 @@ global spec은 저장소 전체의 판단 기준을 고정하는 얇은 문서�
 
 작업 하네스(`AGENTS.md`)가 하네스 템플릿(`references/agents-harness-template.md`) 기준으로 존재하도록 SDD-HARNESS 마커 기반 멱등 병합을 적용한다.
 
-> **하네스 블록은 항상 verbatim 복사다.** 아래 병합 규칙의 '마커 블록'은 매번 `references/agents-harness-template.md`를 **Read**해 `SDD-HARNESS:START`~`SDD-HARNESS:END`를 **글자 그대로 복사**한 것이다(상단 관리용 주석만 제외). repo 변수 슬롯만 치환하고, reference가 명시한 test/lint 부재 시 조건부 삭제만 허용한다. §5의 날짜·제목·모델명 등 향후 work-log 작성용 슬롯은 그대로 둔다. 그 외 어떤 줄도 추가·삭제·재배열·요약하지 않는다. 기억이나 이 SKILL 본문으로 **재구성하지 않는다**. 재구성하면 템플릿 변경(새 §·경고 줄 등)이 산출물에서 빠진다.
+> **하네스 블록은 항상 verbatim 복사다.** 아래 병합 규칙의 '마커 블록'은 매번 `references/agents-harness-template.md`를 **Read**해 `SDD-HARNESS:START`~`SDD-HARNESS:END`를 **글자 그대로 복사**한 것이다(상단 관리용 주석만 제외). repo 변수 슬롯만 치환하고, reference가 명시한 test/lint 부재 시 조건부 삭제만 허용한다. 그 외 어떤 줄도 추가·삭제·재배열·요약하지 않는다. 기억이나 이 SKILL 본문으로 **재구성하지 않는다**. 재구성하면 템플릿 변경(새 §·경고 줄 등)이 산출물에서 빠진다.
 
 `AGENTS.md`:
 
@@ -88,23 +88,21 @@ _sdd/pr/
 
 `_sdd/env.md`: 이 skill package의 `references/worker-model-defaults.md`를 **Read**하고 그 적용·확인·보고 규칙대로 만들거나 보강한다.
 
-훅: 하네스를 병합하면 Claude Code와 Codex 등록을 함께 설치한다. 별도 opt-in이 아니다.
+work log: 선택 사항이며 이 스킬은 설치하지 않는다. 설치와 갱신은 `work-log-init` 스킬이 한다. 이미 설치된 work log는 보존한다.
 
-1. 이 skill package의 `references/hook-installation.md`를 **Read**하고 전부 적용한다.
-2. Claude-only·Codex-only·예전 command/matcher 같은 부분 설치나 legacy 설치는 reference의 현재 두 runtime 정의로 보완한다. malformed 설정의 skip과 보존은 reference를 따른다.
-3. reference의 `Verification and Report`로 멱등성을 검증하고 runtime별 결과를 알린다.
-
-hook event·matcher·settings merge·runtime definition·trust 계약은 이 package의 reference를 따른다. `spec-create`가 설치돼 있다고 가정하거나 이 본문으로 fallback을 재구성하지 않는다.
+- `AGENTS.md`의 `SDD-WORKLOG` 마커 블록, 설정 파일의 work log 훅 등록, `.claude/hooks/`의 스크립트는 건드리지 않는다.
+- 교체하기 전의 `SDD-HARNESS` 블록 안에 `## 5. 작업 기록 (work log)` 절이 있으면 예전 하네스다. 그 절을 글자 그대로 `<!-- SDD-WORKLOG:START -->`와 `<!-- SDD-WORKLOG:END -->` 줄로 감싸 새 `SDD-HARNESS` 블록 바로 뒤에 둔다. `SDD-WORKLOG` 블록이 이미 있으면 옮기지 않는다.
+- work log가 설치돼 있으면 `work-log-init`으로 최신 규약과 훅으로 갱신할 수 있다는 것을 보고한다. 설치돼 있지 않으면 그 스킬이 있다는 것만 한 줄로 알린다.
 
 ### 4. 확인과 보고
 
 - 링크와 파일 경로가 유효한가. `Strategic Code Map`의 경로가 현재 코드와 맞는가.
 - 판단 근거가 사라지지 않았는가. 본문이 다시 두꺼워지지 않았는가.
-- `AGENTS.md`의 하네스 마커 블록(§0~§5), `CLAUDE.md`의 `@AGENTS.md` import 마커 블록, `.gitignore`의 `SDD-WORKSPACE` 블록이 있는가.
+- `AGENTS.md`의 하네스 마커 블록(§0~§4), `CLAUDE.md`의 `@AGENTS.md` import 마커 블록, `.gitignore`의 `SDD-WORKSPACE` 블록이 있는가.
 - `_sdd/env.md`가 `references/worker-model-defaults.md`의 확인·보고 조건을 채우는가.
-- 훅은 `references/hook-installation.md`의 `Verification and Report`대로 runtime별 등록·검증·acceptance 상태를 구분했는가.
+- 설치돼 있던 work log(`SDD-WORKLOG` 블록 또는 예전 하네스에서 옮긴 절, 설정 파일의 등록, 스크립트)가 그대로 남아 있는가.
 
-보고에는 점검 결론과 발견, 고친 파일, global에 남긴 것과 밖으로 내린 것, 지우거나 줄인 것과 이유, 예전 spec 파일의 처리(옮긴 내용, 지운 파일, 남은 삭제 후보), 채우지 못한 절, 하네스 병합 결과(`AGENTS.md`·`CLAUDE.md`·`.gitignore`의 생성·prepend·교체 여부와 흡수한 legacy 블록), `env.md` 결과(`references/worker-model-defaults.md`의 `확인·보고` 규칙), 훅 설치 결과(`references/hook-installation.md`의 `Report` 계약)를 담는다.
+보고에는 점검 결론과 발견, 고친 파일, global에 남긴 것과 밖으로 내린 것, 지우거나 줄인 것과 이유, 예전 spec 파일의 처리(옮긴 내용, 지운 파일, 남은 삭제 후보), 채우지 못한 절, 하네스 병합 결과(`AGENTS.md`·`CLAUDE.md`·`.gitignore`의 생성·prepend·교체 여부와 흡수한 legacy 블록), `env.md` 결과(`references/worker-model-defaults.md`의 `확인·보고` 규칙), 설치돼 있던 work log의 처리(보존한 것, 예전 하네스에서 `SDD-WORKLOG` 블록으로 옮긴 절)를 담는다.
 
 ## 호출 범위
 
@@ -112,10 +110,10 @@ hook event·matcher·settings merge·runtime definition·trust 계약은 이 pac
 |---|---|
 | 점검·리뷰·drift 확인 ("review spec", "스펙 리뷰") | 1단계만 한다. spec과 하네스를 고치지 않는다. |
 | 정리·재작성·형식 이행 ("rewrite spec", "upgrade spec", "스펙 정리") | 1~4단계를 한다. |
-| 하네스 갱신 ("하네스 갱신", "훅 다시 설치") | 3단계와 그 확인만 한다. spec 본문은 고치지 않는다. |
+| 하네스 갱신 ("하네스 갱신") | 3단계와 그 확인만 한다. spec 본문은 고치지 않는다. |
 
 요청이 어느 쪽인지 분명하지 않으면 점검만 하고, 고칠지는 보고 끝에서 묻는다. 인자 없이 스킬 이름만 부른 호출도 여기에 든다.
 
 ## Final Check
 
-수행한 범위에 해당하는 Acceptance Criteria를 한 번 점검한다. 보완할 수 있는 누락은 고친다. 훅의 skipped·partial 상태나 trust 대기는 `references/hook-installation.md`의 종료·보고 규칙을 따른다. 외부 입력이 필요한 나머지는 원문을 보존한 채 제한된 결과로 보고하고, 완료로 적지 않는다.
+수행한 범위에 해당하는 Acceptance Criteria를 한 번 점검한다. 보완할 수 있는 누락은 고친다. 외부 입력이 필요한 나머지는 원문을 보존한 채 제한된 결과로 보고하고, 완료로 적지 않는다.
