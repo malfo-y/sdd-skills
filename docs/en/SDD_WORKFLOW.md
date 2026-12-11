@@ -61,8 +61,8 @@ In practice:
 
 ## 6. Role differences across the two lifecycle skills
 
-- `spec-create`: creates the first thin global spec. The default shape is a single `main.md`, and splitting is allowed only when a structure rationale justifies it.
-- `spec-upgrade`: audits an existing spec and brings it up to the current model. When only an audit is requested, it does not edit the spec or the harness and reports findings with evidence. Feature-level contamination in a global spec is `Quality` by default, and becomes `Critical` only when it misleads judgment, as wrong repo-wide truth does. When fixing, it migrates an old format into the current model and reorganizes structure while preserving rationale, citations, and code excerpt headers, and moves migration history or execution-log style explanation out of the body and into `decision_log`. After fixing, it refreshes the harness (`AGENTS.md` and hooks).
+- `spec-create`: creates the first thin global spec. The output is the single file `_sdd/spec/main.md`.
+- `spec-upgrade`: audits an existing spec and brings it up to the current model. When only an audit is requested, it does not edit the spec or the harness and reports findings with evidence. Feature-level contamination in a global spec is `Quality` by default, and becomes `Critical` only when it misleads judgment, as wrong repo-wide truth does. When fixing, it migrates an old format into the current model and reorganizes structure while preserving rationale, citations, and code excerpt headers, and keeps migration history or execution-log style explanation out of the spec. For legacy spec files outside `main.md`, it moves only currently valid decisions into `main.md` and deletes the files only with user approval. After fixing, it refreshes the harness (`AGENTS.md` and hooks).
 
 ## 7. Role of review and update skills
 

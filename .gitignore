@@ -4,7 +4,6 @@ __pycache__/
 *.py[cod]
 /scripts/
 
-_sdd/spec/prev/
 _sdd/implementation/*
 _sdd/pipeline/
 _sdd/pr/*

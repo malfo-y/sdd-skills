@@ -25,7 +25,7 @@
 
 - global은 repo-wide 경계만 다룬다.
 - feature execution detail은 temporary spec 또는 guide로 보낸다.
-- code-obvious detail은 코드나 supporting surface에 둔다.
+- code-obvious detail은 코드에 둔다.
 
 ## 3. Core Design and Key Decisions
 
@@ -37,7 +37,7 @@
 ### Key Decisions
 
 - repo-wide invariant가 필요하면 guardrail 또는 key decision wording으로 남긴다.
-- legacy file inventory는 삭제하거나 supporting surface로 내린다.
+- legacy file inventory는 삭제한다.
 - navigation-critical hint만 compact `Strategic Code Map`으로 보존한다.
 
 ## Optional Supporting Notes
@@ -47,8 +47,6 @@
 | Change Path / Area | Start Here | Contract / Hotspot | Validation Surface | Why |
 |--------------------|------------|--------------------|--------------------|-----|
 | Core workflow | `src/main.py` | `src/contracts.py` | `tests/test_workflow.py` | repo-wide 흐름과 contract 판단이 모이는 시작점이다. |
-
-긴 map이나 per-path 설명이 필요하면 `_sdd/spec/components.md` 또는 `_sdd/spec/code-map.md` 같은 supporting surface로 분리한다.
 
 ### Supporting References
 

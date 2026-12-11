@@ -25,7 +25,7 @@ So a spec is not the sum of all explanations. It is a document that fixes judgme
 
 ## 2. Definition of the global spec
 
-The global spec is the repo-wide Single Source of Truth. Its role is to fix the concepts, boundaries, and decisions that must survive over time.
+The global spec is the repo-wide Single Source of Truth and is stored in the single file `_sdd/spec/main.md`. Its role is to fix the concepts, boundaries, and decisions that must survive over time.
 
 Its mandatory core is only these three things.
 
@@ -117,16 +117,14 @@ Allowed information is limited to navigation-critical anchors such as:
 - extension point
 - change hotspot
 - validation surface
-- supporting reference
 
 Placement rules:
 
-- small repo: a short appendix inside `_sdd/spec/main.md`
-- medium or larger repo: a supporting surface such as `_sdd/spec/components.md` or `_sdd/spec/code-map.md`
+- a short appendix inside `_sdd/spec/main.md`. Do not move it to a separate file; trim rows when it grows
 - target files / validation detail for a specific change: temporary spec
 - detailed implementation or review explanation for a specific feature: guide
 
-Choose one primary navigation axis. For app, service, or product repositories, prefer feature/domain/change-path. For library, framework, or compiler repositories, prefer module/layer. For workflow or tooling repositories, prefer entrypoint/workflow. Keep secondary axes as cross-references, not parallel authoritative document systems.
+Choose one primary navigation axis. For app, service, or product repositories, prefer feature/domain/change-path. For library, framework, or compiler repositories, prefer module/layer. For workflow or tooling repositories, prefer entrypoint/workflow. Keep secondary axes as cross-references.
 
 `Strategic Code Map` is a hint that can become stale. Feature planning and implementation must still re-check current code before finalizing `Target Files`.
 
@@ -178,8 +176,9 @@ The single definition point of verification is **the end conditions (ACs) in the
 | feature-level contract / validation | temporary spec | execution blueprint |
 | usage examples / expected results | guide, README, temporary spec | feature or user-facing context |
 | data model / API / environment detail | README or reference docs | support information |
-| Strategic Code Map | `main.md` appendix or supporting surface | starting coordinates for agentic coding, centered on entrypoints, hotspots, and validation surfaces rather than exhaustive inventory |
+| Strategic Code Map | `main.md` appendix | starting coordinates for agentic coding, centered on entrypoints, hotspots, and validation surfaces rather than exhaustive inventory |
 | code inventory | code or generated tooling | full inventories drift too easily to live in persistent global spec body |
+| decision history / rationale narrative / measurements | commits, PRs, the harness work log | the spec holds only currently valid decisions with a one-line reason. No separate decision record file |
 
 ## 8. AC / Final Check mapping rules
 
@@ -200,8 +199,8 @@ Operating rules:
 
 Current primary extra axes:
 
-- `spec-create`: structure rationale + `single-file default`
-- `spec-upgrade`: evidence strictness + rationale preservation + body/log placement
+- `spec-create`: `main.md` only
+- `spec-upgrade`: evidence strictness + rationale preservation + legacy spec file cleanup
 
 ## 9. Recommended structure
 
@@ -214,7 +213,7 @@ Current primary extra axes:
 ## 2. Scope / Non-goals / Guardrails
 ## 3. Core Design and Key Decisions
 
-## Optional Appendix or Supporting Docs
+## Optional Appendix
 - reference notes
 - Strategic Code Map (compact navigation hint only)
 - guide links
@@ -236,8 +235,8 @@ Current primary extra axes:
 
 ## 10. What this means for skills
 
-- `spec-create`: create a thin global spec that satisfies the four shared core axes. The default shape is a single `_sdd/spec/main.md` file, and splitting is allowed only when navigation + surface fit provides a written rationale. If code exists, choose one primary navigation axis and add a compact Strategic Code Map only when it is useful.
-- `spec-upgrade`: audit an existing spec against the four shared core axes and bring it up to the current model. When only an audit is requested, do not edit the spec or the harness. Feature-level contamination in a global spec is `Quality` by default, and becomes `Critical` only when it directly misleads judgment, as wrong repo-wide truth does. Every finding must carry spec, code, or doc evidence, and weakly supported claims should stay `UNTESTED`. Absence of a Strategic Code Map is not a defect by default, but missing next-surface navigation in a non-trivial repo may be an improvement. When fixing, migrate a legacy spec to the current model and restructure it so the four axes are more visible. Preserve rationale, citations, and code excerpt headers while moving migration history and execution-log style explanations out of the body and into `decision_log`. Classify legacy inventory as decision-bearing truth, navigation-critical hint, or stale/exhaustive detail, and preserve navigation-critical hints as a compact Strategic Code Map or supporting surface.
+- `spec-create`: create a thin global spec that satisfies the four shared core axes. The output is the single file `_sdd/spec/main.md`. If code exists, choose one primary navigation axis and add a compact Strategic Code Map as a `main.md` appendix only when it is useful.
+- `spec-upgrade`: audit an existing spec against the four shared core axes and bring it up to the current model. When only an audit is requested, do not edit the spec or the harness. Feature-level contamination in a global spec is `Quality` by default, and becomes `Critical` only when it directly misleads judgment, as wrong repo-wide truth does. Every finding must carry spec, code, or doc evidence, and weakly supported claims should stay `UNTESTED`. Absence of a Strategic Code Map is not a defect by default, but missing next-surface navigation in a non-trivial repo may be an improvement. When fixing, migrate a legacy spec to the current model and restructure it so the four axes are more visible. Preserve rationale, citations, and code excerpt headers and keep migration history and execution-log style explanations out of the spec; they go in the report. Classify legacy inventory as decision-bearing truth, navigation-critical hint, or stale/exhaustive detail, and preserve navigation-critical hints as a compact Strategic Code Map. For legacy spec files outside `main.md` (extra spec files, decision records, change records), move only currently valid decisions into `main.md`, and delete the files only with user approval.
 - generator, planner, and update skills must not reconstruct a thicker global spec by default.
 - guides are companion surfaces, not authoritative spec layers.
 

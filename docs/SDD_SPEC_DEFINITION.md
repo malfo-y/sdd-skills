@@ -25,7 +25,7 @@ SDD에서 스펙은 코드와 사람과 에이전트가 같은 판단 기준을 
 
 ## 2. Global Spec의 정의
 
-global spec은 repo-wide Single Source of Truth다. 역할은 장기적으로 유지되어야 할 개념, 경계, 결정을 고정하는 것이다.
+global spec은 repo-wide Single Source of Truth이고 `_sdd/spec/main.md` 한 파일에 저장한다. 역할은 장기적으로 유지되어야 할 개념, 경계, 결정을 고정하는 것이다.
 
 global spec의 mandatory core는 아래 세 가지다.
 
@@ -117,16 +117,14 @@ spec lifecycle 스킬은 모두 아래 4축을 공통 코어 checklist로 공유
 - extension point
 - change hotspot
 - validation surface
-- supporting reference
 
 배치 기준:
 
-- 작은 repo: `_sdd/spec/main.md` 안의 짧은 appendix
-- 중간 이상 repo: `_sdd/spec/components.md` 또는 `_sdd/spec/code-map.md` 같은 supporting surface
+- `_sdd/spec/main.md` 안의 짧은 appendix. 별도 파일로 빼지 않고, 길어지면 row를 줄인다
 - 특정 변경의 target file / validation detail: temporary spec
 - 특정 기능의 상세 구현/리뷰 설명: guide
 
-primary navigation axis는 하나만 선택한다. app/service/product repo는 feature/domain/change-path 중심, library/framework/compiler repo는 module/layer 중심, workflow/tooling repo는 entrypoint/workflow 중심이 기본값이다. secondary axis는 별도 동등 문서 체계로 만들지 않고 cross-reference로만 둔다.
+primary navigation axis는 하나만 선택한다. app/service/product repo는 feature/domain/change-path 중심, library/framework/compiler repo는 module/layer 중심, workflow/tooling repo는 entrypoint/workflow 중심이 기본값이다. secondary axis는 cross-reference로만 둔다.
 
 `Strategic Code Map`은 stale 가능성이 있는 힌트다. feature planning과 implementation은 반드시 현재 코드를 재확인한 뒤 바꿀 자리를 확정한다.
 
@@ -178,8 +176,9 @@ temporary spec의 목적은 이번 변경이 무엇을 바꾸고, 어디를 건�
 | feature-level contract / validation | temporary spec | 변경 청사진 |
 | 사용 예시 / 기대 결과 | guide, README, temporary spec | feature 또는 user-facing 문맥 |
 | 데이터 모델 / API / 환경 상세 | README 또는 참조 docs | 지원 정보 |
-| Strategic Code Map | `main.md` appendix 또는 supporting surface | agentic coding의 시작 좌표. exhaustive inventory가 아니라 entrypoint / hotspot / validation surface 중심 |
+| Strategic Code Map | `main.md` appendix | agentic coding의 시작 좌표. exhaustive inventory가 아니라 entrypoint / hotspot / validation surface 중심 |
 | code inventory | code 또는 generated tooling | 전수 목록은 drift 비용이 커서 global spec의 지속 본문이 아님 |
+| 결정 이력 / 근거 서사 / 실측 수치 | 커밋·PR, 하네스의 work log | spec은 현재 유효한 결정과 한 줄 이유만 가진다. 별도 decision 기록 파일을 두지 않는다 |
 
 ## 8. AC / Final Check 매핑 규칙
 
@@ -200,8 +199,8 @@ temporary spec의 목적은 이번 변경이 무엇을 바꾸고, 어디를 건�
 
 현재 1차 추가 축:
 
-- `spec-create`: structure rationale + `single-file default`
-- `spec-upgrade`: evidence strictness + rationale preservation + body/log placement
+- `spec-create`: `main.md` only
+- `spec-upgrade`: evidence strictness + rationale preservation + legacy spec file cleanup
 
 ## 9. 권장 구조
 
@@ -214,7 +213,7 @@ temporary spec의 목적은 이번 변경이 무엇을 바꾸고, 어디를 건�
 ## 2. Scope / Non-goals / Guardrails
 ## 3. Core Design and Key Decisions
 
-## Optional Appendix or Supporting Docs
+## Optional Appendix
 - reference notes
 - Strategic Code Map (compact navigation hint only)
 - guide links
@@ -236,8 +235,8 @@ temporary spec의 목적은 이번 변경이 무엇을 바꾸고, 어디를 건�
 
 ## 10. Skill에 주는 의미
 
-- `spec-create`: 공통 코어 4축을 만족하는 얇은 global spec을 만든다. 기본값은 `_sdd/spec/main.md` 단일 파일이고, 분할은 navigation + surface fit 근거가 있을 때만 허용한다. 코드베이스가 있으면 primary navigation axis를 하나 선택하고, 유용할 때만 compact Strategic Code Map을 appendix 또는 supporting surface에 둔다.
-- `spec-upgrade`: 기존 spec을 공통 코어 4축으로 점검하고 current model에 맞게 고친다. 점검만 요청받으면 spec과 하네스를 수정하지 않는다. global spec의 feature-level 오염은 기본적으로 `Quality`이며, 잘못된 repo-wide truth처럼 판단을 직접 오도할 때만 `Critical`로 올린다. 모든 finding은 spec/code/doc evidence를 가져야 하고, 근거가 약하면 `UNTESTED`로 남긴다. Strategic Code Map 부재는 기본 defect가 아니지만, non-trivial repo에서 다음 탐색 surface가 없으면 improvement로 제안할 수 있다. 고칠 때는 legacy spec을 current model로 옮기고 4축이 더 잘 드러나도록 구조를 재정리한다. rationale, citation, code excerpt header를 잃지 않고, migration history나 실행 로그성 설명은 body 대신 `decision_log`로 내린다. legacy inventory는 decision-bearing truth, navigation-critical hint, stale/exhaustive detail로 분류하고, navigation-critical hint는 compact Strategic Code Map 또는 supporting surface로 보존한다.
+- `spec-create`: 공통 코어 4축을 만족하는 얇은 global spec을 만든다. 산출물은 `_sdd/spec/main.md` 한 파일이다. 코드베이스가 있으면 primary navigation axis를 하나 선택하고, 유용할 때만 compact Strategic Code Map을 `main.md` appendix에 둔다.
+- `spec-upgrade`: 기존 spec을 공통 코어 4축으로 점검하고 current model에 맞게 고친다. 점검만 요청받으면 spec과 하네스를 수정하지 않는다. global spec의 feature-level 오염은 기본적으로 `Quality`이며, 잘못된 repo-wide truth처럼 판단을 직접 오도할 때만 `Critical`로 올린다. 모든 finding은 spec/code/doc evidence를 가져야 하고, 근거가 약하면 `UNTESTED`로 남긴다. Strategic Code Map 부재는 기본 defect가 아니지만, non-trivial repo에서 다음 탐색 surface가 없으면 improvement로 제안할 수 있다. 고칠 때는 legacy spec을 current model로 옮기고 4축이 더 잘 드러나도록 구조를 재정리한다. rationale, citation, code excerpt header를 잃지 않고, migration history나 실행 로그성 설명은 spec에 쓰지 않고 보고에 담는다. legacy inventory는 decision-bearing truth, navigation-critical hint, stale/exhaustive detail로 분류하고, navigation-critical hint는 compact Strategic Code Map으로 보존한다. `main.md` 밖의 예전 spec 파일(보조 spec, 결정 기록, 변경 기록)은 현재 유효한 판단만 `main.md`로 옮기고, 파일 삭제는 사용자 승인을 받는다.
 - generator/planner/update 계열은 global spec을 더 두껍게 복구하지 않는다.
 - guide는 authoritative spec이 아니라 필요 시 만드는 companion surface다.
 
