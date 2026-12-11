@@ -2,7 +2,7 @@
 
 > Markdown 기반 skill bundle로 AI 에이전트의 Spec-Driven Development 워크플로우를 Claude Code와 Codex에서 공통 계약으로 실행한다.
 
-**Spec Version**: 7.1.0
+**Spec Version**: 7.1.1
 **Last Updated**: 2026-12-11
 **Status**: Approved
 **Canonical Role**: current thin global spec
@@ -62,7 +62,7 @@ SDD Skills는 이 문제를 `SKILL.md = 실행 가능한 프롬프트`라는 관
   - **실행 경제 — 해소 수단은 턴 접기(배칭)와 1단계 leaf fan-out이다**: 체감 지연의 지배 성분은 dispatch 왕복이 아니라 턴 수만큼 반복되는 추론과 최종 리포트 생성이다. 중첩 fan-out은 비대상이고, 병렬 분해는 메인 루프의 1단계 leaf dispatch로만 한다 — 기본형은 read-only leaf, 파일을 쓰는 leaf의 병렬은 **쓰기 집합이 서로소로 증명된 작성자 분할**에 한해 허용한다(안전성의 근거는 "안 쓴다"가 아니라 "서로소다"). dispatch되는 review 계약(`pr-review`)은 **서로 의존하지 않는 read-only 호출의 한 메시지 배칭을 지시형으로 요구한다** — 앞 결과를 봐야 대상이 정해지는 호출만 다음 턴, 쓰기·상태 변경 호출은 배칭 비대상, **배칭은 읽을 대상을 늘리지 않는다**. 규칙 문면은 런타임별 tool 이름에 의존하지 않는다
 - persistent handoff는 `_sdd/spec/`, `_sdd/drafts/`, `_sdd/implementation/`, `_sdd/pipeline/`, `_sdd/discussion/`의 canonical 경로를 통해 이뤄진다
 - 새 temporary artifact는 가능한 한 lowercase canonical 경로를 사용하고, skill contract가 dated slug 패턴을 정의한 output surface는 그 형식을 따라야 한다. reader는 legacy uppercase/fixed-name artifact를 fallback으로 읽을 수 있어야 한다
-- 소비 repo에서 커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`drafts/`·`work_log/`이고(`drafts/`·`work_log/`는 구현 로그 자산), 나머지 process artifact(`_sdd/{discussion,implementation,pipeline,pr}/`)는 `.gitignore`(`SDD-WORKSPACE` 마커 블록)로 로컬 전용이다. `_sdd/env.md`는 커밋되므로 비밀값(API 키·토큰·비밀번호)을 적지 않는다. 단 이 sdd_skills repo는 스킬 개발 메타 repo라 process artifact를 history 가치로 계속 커밋하는 예외다(소비 repo 정책과 별개)
+- 소비 repo에서 커밋되는 `_sdd`는 `spec/`·`guides/`·`env.md`·`discussion/`·`drafts/`·`work_log/`이고(`drafts/`·`work_log/`는 구현 로그 자산), 나머지 process artifact(`_sdd/{implementation,pipeline,pr}/`)는 `.gitignore`(`SDD-WORKSPACE` 마커 블록)로 로컬 전용이다. `_sdd/env.md`는 커밋되므로 비밀값(API 키·토큰·비밀번호)을 적지 않는다. 단 이 sdd_skills repo는 스킬 개발 메타 repo라 process artifact를 history 가치로 계속 커밋하는 예외다(소비 repo 정책과 별개)
 - 하네스 설치(`spec-create`·`spec-upgrade`)는 문서 산출물(`AGENTS.md`의 `SDD-HARNESS` 블록 §0~§4·`CLAUDE.md`·`.gitignore`)만 다루고 훅을 설치하지 않는다. `CLAUDE.md` 하네스 블록은 `@AGENTS.md` import 한 줄이다
 - work log는 선택 사항이고 `work-log-init`만 설치·갱신·해제한다. 구성은 `AGENTS.md`의 `SDD-WORKLOG` 마커 블록(§5 규약)과 훅 2개(커밋 게이트·세션 시작 상태 주입)이며 둘은 항상 함께 다룬다. `spec-upgrade`의 하네스 갱신은 설치된 work log를 지우지 않고, 예전 하네스 블록 안의 §5는 글자 그대로 `SDD-WORKLOG` 블록으로 옮긴다. 이 저장소는 work log를 쓴다
   - 훅의 공용 실행 경로는 `.claude/hooks/`이고, 스크립트 2개를 self-host 사본과 양 runtime `work-log-init/references/hooks/`에 byte-identical하게 유지한다. 훅 event/matcher·설정 병합·trust·검증·보고 계약의 authoring canonical은 `.claude/skills/work-log-init/references/hook-installation.md`이고 Codex `work-log-init`의 동명 reference는 exact 배포 mirror다. 두 runtime 설정(`.claude/settings.json`·`.codex/hooks.json`)은 독립 parse/merge unit으로 함께 등록하되 non-SDD handler를 보존하고, 한쪽이 깨져도 반대 runtime 설치를 계속하며 재실행은 멱등이다. 설치는 bundle에서 은퇴한 훅의 등록과 스크립트를 함께 지운다. 강제 자산은 파서 부재 시 fail-open + 세션 시작 경고. Codex project hook은 사용자가 `/hooks`에서 검토·신뢰하기 전에 acceptance 완료로 보지 않으며 trust 자동 승인·user-global 설정 수정·bypass는 금지다(상세 계약은 canonical reference가 소유)
